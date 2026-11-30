@@ -3,6 +3,10 @@ import { SiteHeader } from "@/components/site-header";
 import { StartWritingButton, TemplateCard } from "@/components/start-writing";
 import { Logo } from "@/components/logo";
 import { FallingLeaves } from "@/components/falling-leaves";
+import { SITE_DESCRIPTION, SITE_NAME, siteUrl } from "@/lib/site";
+
+// Canonical lives here, not in the root layout, so other pages don't all point at the home page.
+export const metadata = { alternates: { canonical: "/" } };
 
 const features = [
   { icon: PenLine, title: "Rich, Markdown or plain", text: "Headings, tables, checklists, code blocks with highlighting, and a live Markdown preview." },
@@ -24,9 +28,35 @@ const templates = [
   { id: "study", name: "Study Notes", hint: "Concepts, summary, review", icon: "GraduationCap" },
 ];
 
+// Structured data: WebSite gives Google the site name, WebApplication describes the app.
+function structuredData() {
+  const url = `${siteUrl()}/`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "WebSite", name: SITE_NAME, url },
+      {
+        "@type": "WebApplication",
+        name: SITE_NAME,
+        url,
+        description: SITE_DESCRIPTION,
+        applicationCategory: "UtilitiesApplication",
+        operatingSystem: "Any",
+        browserRequirements: "Requires JavaScript",
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+        featureList: features.map((f) => f.title),
+      },
+    ],
+  };
+}
+
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData()).replace(/</g, "\\u003c") }}
+      />
       <SiteHeader />
       <FallingLeaves fullScreen shapes={['maple']} />
       <main>
@@ -34,7 +64,12 @@ export default function Home() {
           <p className="mx-auto mb-5 inline-flex items-center gap-2 rounded-full border bg-card px-3 py-1 text-xs font-medium text-muted-foreground">
             <ShieldCheck className="size-3.5 text-primary" /> No account needed
           </p>
-          <h1 className="text-5xl font-bold tracking-tight sm:text-7xl">Write. Save. Share.</h1>
+          <h1 className="text-5xl font-bold tracking-tight sm:text-7xl">
+            Write. Save. Share.
+            <span className="mt-4 block text-xl font-semibold tracking-normal text-muted-foreground sm:text-2xl">
+              The free online notepad for sharing notes
+            </span>
+          </h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg text-muted-foreground">
             A fast, distraction-free notepad in your browser. Start typing, get a link, and share it with anyone.
             Sign up later if you want a dashboard, collaborators and version history.

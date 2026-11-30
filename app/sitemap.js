@@ -1,4 +1,6 @@
+import { siteUrl } from "@/lib/site";
+
+// Only pages worth finding in search. Add new public pages (features, templates, about, privacy) here.
 export default function sitemap() {
-  const base = process.env.APP_URL || "http://localhost:3000";
-  return [{ url: base, changeFrequency: "monthly", priority: 1 }, { url: `${base}/register` }, { url: `${base}/login` }];
+  return [{ url: `${siteUrl()}/`, changeFrequency: "monthly", priority: 1 }];
 }
