@@ -1,15 +1,18 @@
 import "./globals.css";
 import Script from "next/script";
 import Providers from "@/components/providers";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, siteUrl } from "@/lib/site";
 
 export const metadata = {
-  metadataBase: new URL(process.env.APP_URL || "http://localhost:3000"),
-  title: { default: "NoteShare: Write. Save. Share.", template: "%s | NoteShare" },
-  description: "A fast online notepad. Write instantly, share with a link, protect with a password. No account needed.",
+  metadataBase: new URL(siteUrl()),
+  applicationName: SITE_NAME,
+  title: { default: SITE_TITLE, template: "%s | NoteShare" },
+  description: SITE_DESCRIPTION,
   manifest: "/manifest.webmanifest",
   appleWebApp: { capable: true, title: "NoteShare" },
   icons: { icon: "/noteshare.svg", apple: "/noteshare.svg" },
-  openGraph: { title: "NoteShare", description: "Write. Save. Share.", type: "website" },
+  openGraph: { type: "website", siteName: SITE_NAME, locale: "en_US", title: SITE_TITLE, description: SITE_DESCRIPTION },
+  twitter: { card: "summary_large_image", title: SITE_TITLE, description: SITE_DESCRIPTION },
 };
 export const viewport = {
   themeColor: [
